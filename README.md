@@ -6,8 +6,8 @@ Windows 10 / 11 64 位 · 免安装 · 不需要装 Python · 完全免费 · �
 
 ## 下载
 
-- **免安装版（主通道）** → [Releases 页面](../../releases/latest)
-- **一键直链（永远指向最新版）** → <https://github.com/darkduck256/desk-fishing-guy/releases/latest/download/DeskFishingGuy-v1.0.0-portable.zip>
+- **免安装版（主通道 · 国内直连，实测 9 MB/s）** → <https://darkduck256.github.io/desk-fishing-guy/download/DeskFishingGuy-v1.0.0-portable.zip>
+- **备用通道 · Releases** → [Releases 页面](../../releases/latest)（GitHub 的下载服务器在国内偶尔连不上，所以主通道放在 Pages 上）
   文件 `DeskFishingGuy-v1.0.0-portable.zip`，**35,595,296 字节（33.95 MB）**，204 个文件。GitHub 的附件名不允许中文，所以用的是英文名——它就是《钓鱼的上班佬》。
 - **落地页 / 玩法说明 / 常见问题** → 本仓库 Pages：`index.html`（就是 Pages 首页那一页）
 
