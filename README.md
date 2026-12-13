@@ -7,7 +7,8 @@ Windows 10 / 11 64 位 · 免安装 · 不需要装 Python · 完全免费 · �
 ## 下载
 
 - **免安装版（主通道）** → [Releases 页面](../../releases/latest)
-  文件 `钓鱼的上班佬-v1.0.0-免安装版.zip`，**35,595,296 字节（33.95 MB）**，204 个文件。
+- **一键直链（永远指向最新版）** → <https://github.com/darkduck256/desk-fishing-guy/releases/latest/download/DeskFishingGuy-v1.0.0-portable.zip>
+  文件 `DeskFishingGuy-v1.0.0-portable.zip`，**35,595,296 字节（33.95 MB）**，204 个文件。GitHub 的附件名不允许中文，所以用的是英文名——它就是《钓鱼的上班佬》。
 - **落地页 / 玩法说明 / 常见问题** → 本仓库 Pages：`index.html`（就是 Pages 首页那一页）
 
 解压到任意文件夹，双击 `钓鱼的上班佬.exe` 就开玩。不写注册表、不装服务，删文件夹即卸载。
