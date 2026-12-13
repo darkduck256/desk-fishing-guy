@@ -1,0 +1,257 @@
+<!doctype html>
+<!-- 本页由 tools/gh_publish.js 生成，占位符已按实际通道替换 -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>钓鱼的上班佬 v1.0.0 下载 — 360×220 桌面像素钓鱼游戏（Windows 免安装）</title>
+<meta name="description" content="《钓鱼的上班佬》是一款常驻 Windows 桌面的 360×220 像素钓鱼小游戏：19 种鱼、真口与假口两种漂相、中鱼瞬间展开全屏搏鱼战场、老板键 Ctrl+Alt+F 一键消失。v1.0.0 免安装版免费下载，33.95 MB，解压双击即玩，不需要装 Python。">
+<meta property="og:title" content="钓鱼的上班佬 v1.0.0 — 桌面像素钓鱼，免安装下载">
+<meta property="og:description" content="19 种鱼，一个 360×220 的桌面鱼塘。免费下载，Windows 解压即玩。">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/icon.png">
+<style>
+:root{
+  --sky-top:#2A3454; --sky-dusk:#604E60; --sun:#BC7658;
+  --water:#0C1E32; --water2:#123049;
+  --gold:#E8C36A; --gold-dim:#a98b45;
+  --ink:#EAF2FF; --dim:#93A4BE; --line:rgba(232,195,106,.32);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--water); color:var(--ink);
+  font:16px/1.75 "Microsoft YaHei","PingFang SC","Hiragino Sans GB",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+a{color:var(--gold)}
+h1,h2,h3{line-height:1.35}
+
+/* ---------- 顶部：天空 -> 水面 ---------- */
+.sky{
+  position:relative; overflow:hidden;
+  background:linear-gradient(180deg,var(--sky-top) 0%,var(--sky-dusk) 42%,var(--sun) 62%,var(--water2) 78%,var(--water) 100%);
+  padding:64px 0 88px;
+  border-bottom:2px solid var(--line);
+}
+.mountain{
+  position:absolute;left:0;right:0;bottom:26%;height:120px;opacity:.5;
+  background:#0A1626;
+  clip-path:polygon(0 100%,0 62%,9% 38%,16% 55%,26% 24%,34% 44%,44% 18%,53% 46%,63% 30%,72% 52%,82% 34%,91% 58%,100% 40%,100% 100%);
+}
+.sky .wrap{position:relative;z-index:2}
+.kicker{letter-spacing:.22em;font-size:12px;color:var(--gold);margin:0 0 14px}
+h1{font-size:clamp(30px,6vw,54px);margin:0 0 10px;text-shadow:0 2px 0 rgba(0,0,0,.45)}
+.hook{font-size:clamp(17px,2.4vw,21px);margin:0 0 8px;font-weight:700}
+.sub{color:#D8E3F5;margin:0 0 26px;max-width:660px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;padding:0;list-style:none}
+.chips li{
+  font-size:12.5px;color:var(--ink);background:rgba(12,30,50,.55);
+  border:1px solid var(--line);border-radius:4px;padding:4px 10px
+}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+
+/* ---------- 按钮 ---------- */
+.btn{
+  display:inline-block;padding:13px 22px;border-radius:6px;border:2px solid #0A1626;
+  font-weight:700;font-size:15.5px;text-decoration:none;
+  box-shadow:0 3px 0 #071322;
+  transition:transform .08s ease, box-shadow .08s ease;
+}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #071322}
+.btn-main{background:var(--gold);color:#20180a}
+.btn-ghost{background:rgba(12,30,50,.75);color:var(--ink);border-color:var(--line);box-shadow:0 3px 0 rgba(0,0,0,.3)}
+.btn small{display:block;font-weight:400;font-size:11.5px;opacity:.82;margin-top:3px}
+
+/* ---------- 通用区块 ---------- */
+section{padding:52px 0;border-bottom:1px solid rgba(147,164,190,.14)}
+section h2{font-size:22px;margin:0 0 8px}
+section h2 span{color:var(--gold);font-size:13px;letter-spacing:.16em;display:block;margin-bottom:6px}
+.lead{color:var(--dim);margin:0 0 26px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:rgba(18,48,73,.42);border:1px solid rgba(147,164,190,.2);border-radius:8px;padding:16px}
+.card h3{margin:0 0 6px;font-size:16px;color:var(--gold)}
+.card p{margin:0;color:#CFDBEE;font-size:14.5px}
+.note{color:var(--dim);font-size:13.5px}
+
+/* ---------- 截图：一律整数倍最近邻放大，不许插值变糊 ---------- */
+.shots{display:flex;flex-wrap:wrap;gap:18px;justify-content:center}
+figure{margin:0;background:#0A1626;border:2px solid var(--line);border-radius:14px;padding:10px}
+figure img{display:block;image-rendering:pixelated;image-rendering:crisp-edges;border-radius:6px}
+figcaption{margin-top:9px;font-size:13px;color:var(--dim);max-width:720px}
+.w720{width:720px;max-width:100%}
+.w400{width:400px;max-width:100%}
+
+/* ---------- 操作键 ---------- */
+.keys{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.keys li{background:rgba(18,48,73,.42);border:1px solid rgba(147,164,190,.2);border-radius:6px;padding:11px 13px;font-size:14px}
+kbd{background:#0A1626;border:1px solid var(--line);border-radius:4px;padding:2px 7px;font-family:Consolas,monospace;font-size:13px;color:var(--gold);white-space:nowrap}
+
+/* ---------- 下载区 ---------- */
+.dl{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:22px}
+.dl .btn{text-align:center}
+table.meta{width:100%;border-collapse:collapse;font-size:14px;margin:0 0 18px}
+table.meta td{border-bottom:1px solid rgba(147,164,190,.16);padding:8px 4px;vertical-align:top}
+table.meta td:first-child{color:var(--dim);width:120px;white-space:nowrap}
+.hash{font-family:Consolas,monospace;font-size:12.5px;word-break:break-all;color:var(--gold-dim)}
+.warn{background:rgba(188,118,88,.14);border-left:3px solid var(--sun);padding:14px 16px;border-radius:0 6px 6px 0;margin:0 0 14px}
+.warn h3{margin:0 0 6px;font-size:15px;color:#F0C9A8}
+details{background:rgba(18,48,73,.36);border:1px solid rgba(147,164,190,.2);border-radius:6px;padding:12px 16px;margin:0 0 10px}
+details summary{cursor:pointer;font-weight:700;color:var(--gold)}
+details p,details ul{font-size:14px;color:#CFDBEE}
+ul.tick{padding-left:20px}
+ul.tick li{margin:4px 0;font-size:14.5px;color:#CFDBEE}
+footer{padding:34px 0 60px;color:var(--dim);font-size:13px}
+footer a{color:var(--gold)}
+@media(max-width:760px){
+  .grid3,.dl,.keys{grid-template-columns:1fr}
+  .sky{padding:44px 0 60px}
+  section{padding:40px 0}
+}
+</style>
+</head>
+<body>
+
+<header class="sky">
+  <div class="mountain" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="kicker">WINDOWS DESKTOP · PIXEL FISHING · v1.0.0</p>
+    <h1>钓鱼的上班佬</h1>
+    <p class="hook">19 种鱼，一个 360×220 的桌面鱼塘。</p>
+    <p class="sub">一块像素小窗常驻在你桌面角落，浮漂在水上慢慢晃。中鱼那一瞬间，窗口展开成全屏搏鱼战场——鼠标就是竿尖。老板来了按 <kbd>Ctrl+Alt+F</kbd>，连水里那条鱼一起消失。</p>
+    <ul class="chips">
+      <li>33.95 MB</li><li>免安装</li><li>不需要装 Python</li><li>Windows 10 / 11 64 位</li><li>完全免费</li><li>可离线玩</li>
+    </ul>
+    <div class="cta">
+      <a class="btn btn-main" href="https://github.com/darkduck256/desk-fishing-guy/releases/latest">免费下载<small>v1.0.0 免安装版 · 33.95 MB</small></a>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2><span>SCREENSHOTS</span>它到底长什么样</h2>
+    <p class="lead">下面三张都是游戏里的真实画面，没有一张是示意图。</p>
+    <div class="shots">
+      <figure>
+        <img class="w720" src="img/wait.png" alt="钓鱼的上班佬：常态悬浮小窗，浮漂在水面上">
+        <figcaption>平时就是这样一块 <b>360×220</b> 的小窗：水面、芦苇、坐在岸边的钓者，其他部分就是你的桌面。窗口之外是挖空的，不是一块黑矩形。</figcaption>
+      </figure>
+      <figure>
+        <img class="w720" src="img/real-window.png" alt="钓鱼的上班佬：真口进入刺鱼窗口，漂上出现金环">
+        <figcaption>真口 / 假口 = 两种不同的漂相。<b>点漂一提就空</b>；<b>黑漂进金环</b>，才是提竿的时候。</figcaption>
+      </figure>
+      <figure>
+        <img class="w400" src="img/fight-burst.png" alt="钓鱼的上班佬：全屏搏鱼战场，鱼在冲刺">
+        <figcaption>中鱼那一刻窗口展开成全屏搏鱼战场。<b>张力要钉在绿框 45~80 里</b>才耗鱼的体力，连续跑出框外满 1.8 秒直接切线。</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2><span>HOW IT PLAYS</span>怎么玩</h2>
+    <p class="lead">一条主线：钓鱼赚钱 → 升级鱼竿、鱼线、窝料 → 钓更大更值钱的鱼。</p>
+    <div class="grid3">
+      <div class="card"><h3>真口 / 假口</h3><p>每种鱼有自己的假口率，换一档鱼线就换一种手感：0.4 号假口少、上钩率高；8.0 号扛得住拔河，但假口变多。</p></div>
+      <div class="card"><h3>19 种鱼 + 图鉴</h3><p>从鲫鱼到 30 公斤的巨青，分四档稀有度。巨青卡装备：要鱼竿 Lv.12 加 8.0 号线才钓得到，详情卡里写得清清楚楚。</p></div>
+      <div class="card"><h3>窝料 · 撒币 · 成就 · 皮肤</h3><p>5 种窝料专攻 5 种鱼，撒 300 金币让全场咬钩率 ×1.6（招财鱼只在撒币期间进池）；15 条成就、12 款皮肤是长线收集目标。</p></div>
+    </div>
+    <h3 style="margin:30px 0 10px;font-size:16px">操作键</h3>
+    <ul class="keys">
+      <li><kbd>Ctrl+Alt+F</kbd> 老板键，一键隐藏并暂停（被别的软件占用时会自动换备选键，生效的那个写在托盘提示里）</li>
+      <li>右键托盘图标 / 悬浮窗 → 菜单，里面有退出、暂停、打开收藏（图鉴 / 成就 / 皮肤）</li>
+      <li><kbd>Ctrl</kbd> + 滚轮 改窗口大小；也可以拖右下角把手；托盘菜单里还有三档预设</li>
+      <li>窗口尺寸会记住，关掉再开还是那个大小</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2><span>DOWNLOAD</span>下载</h2>
+    <p class="lead">免安装版：解压到任意文件夹，双击 <b>钓鱼的上班佬.exe</b> 就开玩。不写注册表、不装服务。</p>
+    <div class="dl">
+      <a class="btn btn-main" href="https://github.com/darkduck256/desk-fishing-guy/releases/latest">GitHub 下载<small>主通道</small></a>
+    </div>
+    <table class="meta">
+      <tr><td>版本</td><td>v1.0.0（2026-12-13）</td></tr>
+      <tr><td>安装包</td><td>钓鱼的上班佬-v1.0.0-免安装版.zip · <b>35,595,296 字节（33.95 MB）</b> · 204 个文件</td></tr>
+      <tr><td>解压后</td><td>约 87.9 MB（含内置运行环境，所以不需要你装 Python）</td></tr>
+      <tr><td>系统要求</td><td>Windows 10 / 11，64 位。不支持 32 位系统与 Windows 7 及更早版本。</td></tr>
+      <tr><td>SHA256</td><td class="hash" id="hash">88E6BBD9CD6DCD91A7170596689C7AEC5EE66B25E91667A56ED364EB712D955C</td></tr>
+    </table>
+    <p class="note">下载完想核对一下：对着 zip 文件右键 → 属性 → 文件哈希，或者用 <kbd>Get-FileHash 文件路径 -Algorithm SHA256</kbd>。对得上就说明文件没被中间环节改过。</p>
+
+    <div class="warn" style="margin-top:26px">
+      <h3>首次运行一定会看到两个提示，这是正常的</h3>
+      <p style="margin:0 0 8px">① 浏览器可能提示「不常见的下载」；② 双击 exe 时 Windows 会弹「未知发布者」——因为<b>这个游戏没有买数字签名证书</b>（个人免费作品，证书一年几百到几千元）。作者没有签名证书，Windows 就会一律这样提示，跟文件本身是否有毒无关。</p>
+      <p style="margin:0">点「更多信息 → 仍要运行」即可。不放心的话，你可以自己把 zip 拖到 <a href="https://www.virustotal.com/">virustotal.com</a> 再验一遍。</p>
+    </div>
+
+    <details>
+      <summary>杀软报毒怎么办？</summary>
+      <p>PyInstaller 打包 + 未签名，是杀软误报的高发组合（尤其中文小游戏），几乎每个 pyinstaller 独立游戏作者都遇到过。三步：① 先把 zip 传到 VirusTotal 看是几家报、报了什么名字（真恶意基本是十几家以上一致命中）；② 只把你下载的那个 exe 加入杀软白名单 / 信任区；③ 如果一定要绝对干净，也可以先解压到沙箱或虚拟机里跑一次。</p>
+    </details>
+    <details>
+      <summary>存档在哪里？更新会不会丢档？</summary>
+      <p>默认在 <kbd>%APPDATA%\钓鱼的上班佬\save.json</kbd>。<b>不在游戏文件夹里</b>，所以以后覆盖更新不会碰它。如果那个位置写不进去（公司电脑策略、只读环境、各种沙箱），游戏会自动退到程序旁边的 <kbd>钓鱼的上班佬-data\save.json</kbd>。另外版本迁移会逐档备份 save.v1.bak ~ save.v5.bak，并且自带比对兜底：只要发现金币、经验、图鉴条数变少就整体回滚，绝不吞档。</p>
+    </details>
+    <details>
+      <summary>怎么卸载？</summary>
+      <p>删掉游戏文件夹即可（免安装、不写注册表）。想连存档一起清干净，再删 <kbd>%APPDATA%\钓鱼的上班佬</kbd>。</p>
+    </details>
+    <details>
+      <summary>为什么录屏录不到这个游戏？</summary>
+      <p>Xbox Game Bar（<kbd>Win+Alt+R</kbd>）一次只录「你最后点进去的那一个窗口」，而悬浮窗是浮在别的窗口上面的，所以完全不在录像里。这不是游戏的问题：换成能录<b>整个屏幕</b>的工具就行——OBS 的「显示器采集」，或者游戏目录里自带的 <b>录屏.bat</b>。</p>
+    </details>
+    <details>
+      <summary>它和其他挂机钓鱼游戏有什么不一样？</summary>
+      <p>它是一个<b>桌面常驻小窗</b>，不是打开就占满屏幕的游戏；核心手感是「看漂相判断真口假口 + 把张力钉在绿框里溜鱼」，而不是单纯点点点。音乐是程序自己合成的 chiptune：平时 96 BPM 小调五声，撒币时切成 138 BPM 大调五声。</p>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2><span>CHANGELOG</span>v1.0.0 新增了什么</h2>
+    <p class="lead">完整更新说明压在安装包里（<b>更新说明.txt</b>），这里是摘要。</p>
+    <ul class="tick">
+      <li>鱼种 18 → <b>19 种</b>，新增【招财鱼】（罕见，5,000 金币，只在撒币期间进池）</li>
+      <li>新增【窝料 · 打窝】5 种（酒米攻鲫鱼、花生枯攻鲮鱼族、甜薯玉米攻鲤鱼、新鲜玉米攻草鱼、螺蛳攻青鱼），每种可升 6 级</li>
+      <li>新增【撒币】300 金币撒一把，3 分钟内全场咬钩率 ×1.6，水面泛金</li>
+      <li>新增【背景音乐】程序合成的像素小曲子，撒币时自动提速；托盘菜单里能关</li>
+      <li>新增【成就】15 条（共发 5,700 金币）与【皮肤】12 款；右上角图鉴升级成【收藏】，三个页签：图鉴 x/19、成就 x/15、皮肤 x/12</li>
+      <li>溜鱼规则重做：只有把张力稳在绿框 45~80 才耗鱼体力；连续出界满 1.8 秒切线；垃圾鱼不受超区切线管</li>
+      <li>修好「没声音 / 声音放一半就断」「字被裁掉」「成就和皮肤找不到入口」「切线赔钱显示不出来」等一批老问题</li>
+      <li>存档加了防改档指纹与坏档备份，出过事会在小窗上写明</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>《钓鱼的上班佬》v1.0.0 · 2026-12-13 · Windows 免安装版 · 个人免费作品。</p>
+    <p>欢迎自由转发给朋友；请勿转售或二次分发。想聊两句、报 bug、提建议，来 B站 或抖音搜「钓鱼的上班佬」留言，作者每天都在看。</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var el = document.getElementById('hash');
+  if(!el || !navigator.clipboard) return;
+  var btn = document.createElement('button');
+  btn.textContent = '复制校验值';
+  btn.style.cssText = 'margin-left:10px;background:transparent;border:1px solid #E8C36A;color:#E8C36A;border-radius:4px;padding:3px 9px;font-size:12px;cursor:pointer';
+  btn.onclick = function(){
+    navigator.clipboard.writeText(el.textContent.trim()).then(function(){
+      btn.textContent = '已复制'; setTimeout(function(){ btn.textContent = '复制校验值'; }, 1500);
+    }, function(){ btn.textContent = '复制失败，请手动选'; });
+  };
+  el.parentNode.appendChild(btn);
+})();
+</script>
+</body>
+</html>
